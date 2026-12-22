@@ -1,0 +1,43 @@
+// ============================================================
+//  GitHub Codespaces / VS Code Dev Container 설정
+//  - 브라우저 안의 VS Code 에서 Java 21 + Node.js 가 준비된 상태로 시작해요.
+//  - 내 PC 에는 아무것도 설치하지 않아도 돼요.
+//  사용법: GitHub 저장소 → Code → Codespaces → Create codespace
+//          → 터미널에서 ./gradlew bootRun → 8080 포트 "브라우저에서 열기"
+// ============================================================
+{
+  "name": "jusin-homepage",
+
+  // Java 21 이 들어 있는 공식 개발용 이미지
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+
+  // Node.js (관리자 사진 관리 React 화면 빌드용)
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+
+  // Codespaces 는 앱을 https://…app.github.dev 주소로 연결해 줘요.
+  // 그 주소를 앱이 알아야 로그인 후 이동(redirect)이 제대로 되므로,
+  // 프록시가 보내 주는 X-Forwarded-* 헤더를 읽도록 해요. (이 컨테이너에서만 적용)
+  "containerEnv": {
+    "SERVER_FORWARD_HEADERS_STRATEGY": "framework"
+  },
+
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "주신기업사 홈페이지", "onAutoForward": "openBrowser" }
+  },
+
+  // 처음 만들 때 한 번: React 화면에 필요한 패키지를 미리 받아 둬요.
+  "postCreateCommand": "cd frontend && npm ci",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "vscjava.vscode-gradle"
+      ]
+    }
+  }
+}

@@ -78,6 +78,16 @@ frontend/           관리자 사진 관리 React 앱 (Vite)
 
 ## 3. 실행하기
 
+### 설치 없이 브라우저에서 실행 (GitHub Codespaces)
+Java·Node.js 를 설치할 수 없는 PC(회사 PC 등)에서도 실행할 수 있어요.
+1. GitHub 저장소에서 브랜치를 고른 뒤 **Code → Codespaces → Create codespace**
+2. 브라우저에 VS Code 가 열리고 Java 21·Node.js 가 자동으로 준비돼요 (`.devcontainer/devcontainer.json`).
+   처음 한 번은 몇 분 걸려요.
+3. 터미널에서 `./gradlew bootRun` → 8080 포트가 열리면 홈페이지가 새 탭으로 떠요.
+   (안 뜨면 아래 **포트** 탭에서 8080 의 지구본 아이콘을 눌러요)
+
+> 개인 계정은 매달 무료 사용 시간이 있어요. 다 쓴 Codespace 는 GitHub 의 Codespaces 목록에서 **Stop** 해 두면 시간이 아껴져요.
+
 ### 준비물
 - JDK 21, Node.js 20 이상 (React 빌드용)
 
