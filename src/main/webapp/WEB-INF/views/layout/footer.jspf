@@ -1,0 +1,29 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- 공통 푸터 --%>
+<footer class="footer">
+  <div class="inner footer-inner">
+    <div class="footer-logo">
+      <img src="${ctx}/images/brand/logo-white.png" alt="<c:out value='${company.nameKo}'/>">
+    </div>
+    <div class="footer-body">
+      <ul class="footer-links">
+        <li><a href="${ctx}/company">회사소개</a></li>
+        <li><a href="${ctx}/contact#privacy">개인정보처리방침</a></li>
+        <li><a href="${ctx}/company#location">오시는 길</a></li>
+        <li><a href="${ctx}/admin">관리자</a></li>
+      </ul>
+      <address class="footer-info">
+        <span><c:out value="${company.nameKo}"/> (<c:out value="${company.nameEn}"/>)</span>
+        <span>대표 <c:out value="${company.ceo}"/></span>
+        <span>사업자등록번호 <c:out value="${company.businessNumber}"/></span><br>
+        <span><c:out value="${company.address}"/></span>
+        <span>TEL <c:out value="${company.phone}"/></span>
+        <span>FAX <c:out value="${company.fax}"/></span>
+        <span>E-MAIL <c:out value="${company.email}"/></span>
+      </address>
+      <p class="copyright">COPYRIGHT &copy; <span id="year">2026</span> <c:out value="${fn:toUpperCase(company.nameEn)}"/>. ALL RIGHTS RESERVED.</p>
+    </div>
+    <a href="#top" class="btn-top" aria-label="맨 위로">TOP</a>
+  </div>
+</footer>
+<script src="${ctx}/js/common.js"></script>

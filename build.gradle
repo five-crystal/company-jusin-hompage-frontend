@@ -1,12 +1,22 @@
+/*
+ * ============================================================
+ *  주신기업사 홈페이지 빌드 설정 (Gradle)
+ * ------------------------------------------------------------
+ *  - Spring Boot 3 + JSP(WAR 패키징)
+ *  - MyBatis 로 DB 접근, 개발은 H2 / 운영은 MySQL
+ *  - 관리자 "사진 관리" 화면만 React(frontend 폴더)로 만들고,
+ *    빌드 결과를 static/admin-app 폴더에 넣어 JSP가 불러 씁니다.
+ * ============================================================
+ */
 plugins {
     id 'java'
-    id 'war'
+    id 'war'   // JSP는 jar 보다 war 패키징에서 안정적으로 동작해요.
     id 'org.springframework.boot' version '3.4.1'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'com.jusin'
-version = '0.1.0'
+version = '1.0.0'
 
 java {
     toolchain {
@@ -19,26 +29,46 @@ repositories {
 }
 
 dependencies {
+    // ---- 웹(MVC) ----
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    // JSP
-    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
-    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'   // @NotBlank 같은 입력값 검증
+
+    // ---- View: JSP + JSTL ----
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'               // JSP 를 컴파일·실행하는 엔진
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'     // <c:forEach> 같은 JSTL 태그
     implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'
 
-    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    // ---- 보안: 관리자 로그인 ----
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.security:spring-security-taglibs'      // JSP 에서 <sec:authorize> 사용
 
+    // ---- DB: MyBatis + H2(개발) / MySQL(운영) ----
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 외부 톰캣에 WAR 로 배포할 때는 톰캣이 이미 있으므로 providedRuntime
+    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'           // 코드 저장 시 자동 재시작
+
+    // ---- 테스트 ----
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-// ---- React(frontend/) 빌드를 Spring Boot 빌드에 연결 ----
+// ============================================================
+//  React(관리자 사진 관리 화면) 빌드를 Gradle 빌드에 연결
+//  ./gradlew bootRun 또는 build 를 하면 npm 빌드가 먼저 실행돼요.
+//  React 를 건드리지 않았다면 -PskipFrontend 로 건너뛸 수 있어요.
+// ============================================================
 def frontendDir = file('frontend')
 
 tasks.register('npmInstall', Exec) {
     workingDir frontendDir
-    commandLine 'npm', 'install'
+    // Windows 에서는 npm.cmd 를 실행해야 해요.
+    commandLine System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm', 'install'
     inputs.file("${frontendDir}/package.json")
     outputs.dir("${frontendDir}/node_modules")
 }
@@ -46,13 +76,12 @@ tasks.register('npmInstall', Exec) {
 tasks.register('buildFrontend', Exec) {
     dependsOn 'npmInstall'
     workingDir frontendDir
-    commandLine 'npm', 'run', 'build'
+    commandLine System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm', 'run', 'build'
     inputs.dir("${frontendDir}/src")
     inputs.file("${frontendDir}/vite.config.js")
-    outputs.dir('src/main/resources/static/app')
+    outputs.dir('src/main/resources/static/admin-app')
 }
 
-// -PskipFrontend 로 React 빌드를 건너뛸 수 있음
 if (!project.hasProperty('skipFrontend')) {
     tasks.named('processResources') { dependsOn 'buildFrontend' }
 }

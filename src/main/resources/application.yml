@@ -1,23 +1,70 @@
-server:
-  port: 8080
-  servlet:
-    encoding:
-      charset: UTF-8
-      force: true
-
+# ============================================================
+#  공통 설정 (모든 환경에 적용)
+#  환경별 설정은 application-dev.yml(H2), application-prod.yml(MySQL) 에 있어요.
+# ============================================================
 spring:
+  profiles:
+    # 아무것도 지정하지 않으면 개발(dev) 환경으로 실행돼요.
+    # 운영: java -jar app.war --spring.profiles.active=prod
+    default: dev
+
+  # ---- View(JSP) 위치 ----
+  # Controller 가 "main/index" 를 돌려주면 → /WEB-INF/views/main/index.jsp 를 찾아요.
   mvc:
     view:
       prefix: /WEB-INF/views/
       suffix: .jsp
 
-# 회사 정보: "(입력 필요)" 표시된 값은 실제 정보로 바꿔 주세요.
+  # ---- 파일 업로드 크기 제한 (관리자 사진 업로드) ----
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+  # ---- 서버가 켜질 때 schema.sql(테이블) → data.sql(기본 데이터) 실행 ----
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+server:
+  port: 8080
+  # 오류가 나도 화면·응답에 자바 내부 정보(stack trace)를 보여 주지 않아요 (보안)
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+# ---- MyBatis ----
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml           # SQL 이 들어 있는 XML 위치
+  type-aliases-package: com.jusin.homepage.domain       # XML 에서 클래스 이름만 써도 되게 해 줌
+  configuration:
+    map-underscore-to-camel-case: true                  # DB 컬럼 slot_key ↔ 자바 필드 slotKey 자동 연결
+
+# ============================================================
+#  우리 앱 전용 설정 (config/AppProperties.java 에서 읽어요)
+# ============================================================
+app:
+  # 관리자가 올린 사진을 저장할 폴더 (프로젝트 폴더 기준)
+  upload-dir: ./uploads
+  admin:
+    username: admin
+    password: admin1234     # ⚠ 운영에서는 반드시 환경변수 ADMIN_PASSWORD 로 바꾸세요.
+
+# ============================================================
+#  회사 정보 (config/CompanyProperties.java 에서 읽어요)
+#  "(입력 필요)" 는 실제 정보로 바꿔 주세요.
+# ============================================================
 company:
   name-ko: 주신기업사
+  name-hanja: 主信企業
   name-en: Jusin Company
-  brand: junob
-  slogan: 1970년대부터 이어온 가스레인지 노브 전문 기업
-  description: 주신기업사는 가스레인지 노브와 가전용 노브를 설계·생산하며, 엄격한 품질 검사로 신뢰받는 부품을 만듭니다.
+  slogan: 정밀함으로 완성하는 노브, 주신기업사
+  description: 1970년대부터 가스레인지 노브와 가전용 노브를 생산해 온 노브 전문 기업입니다.
   ceo: "(입력 필요)"
   address: "인천광역시 (상세 주소 입력 필요)"
   phone: "(입력 필요)"

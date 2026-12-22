@@ -1,0 +1,38 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  공통 헤더 (로고 + 메뉴)
+  - Controller 가 Model 에 넣은 "menu" 값으로 현재 메뉴에 on 클래스를 붙여요.
+  - 메인·하위 페이지 모두 처음에는 사진 위에 투명하게 떠 있다가, 스크롤하면 흰 배경으로 바뀌어요 (common.js).
+  - 모바일에서는 햄버거 버튼으로 메뉴를 열고 닫아요.
+--%>
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header" id="header">
+  <div class="header-inner">
+    <h1 class="logo">
+      <a href="${ctx}/" aria-label="<c:out value='${company.nameKo}'/> 홈">
+        <img class="logo-white" src="${ctx}/images/brand/logo-white.png" alt="<c:out value='${company.nameKo}'/>">
+        <img class="logo-dark"  src="${ctx}/images/brand/logo-black.png" alt="">
+        <span class="logo-ko"><c:out value="${company.nameKo}"/></span>
+      </a>
+    </h1>
+
+    <nav class="gnb" id="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="${ctx}/company"    class="${menu == 'company'  ? 'on' : ''}"><span class="en">Company</span>회사소개</a></li>
+        <li><a href="${ctx}/products"   class="${menu == 'product'  ? 'on' : ''}"><span class="en">Products</span>제품소개</a></li>
+        <li><a href="${ctx}/facilities" class="${menu == 'facility' ? 'on' : ''}"><span class="en">Quality</span>설비·품질</a></li>
+        <li><a href="${ctx}/notice"     class="${menu == 'notice'   ? 'on' : ''}"><span class="en">Notice</span>공지사항</a></li>
+        <li><a href="${ctx}/contact"    class="${menu == 'contact'  ? 'on' : ''}"><span class="en">Contact</span>고객문의</a></li>
+      </ul>
+      <%-- 모바일 메뉴 아래쪽에만 보이는 연락처 --%>
+      <div class="gnb-contact">
+        <p><ui:icon name="phone" size="16"/> <c:out value="${company.phone}"/></p>
+        <p><ui:icon name="mail" size="16"/> <c:out value="${company.email}"/></p>
+      </div>
+    </nav>
+
+    <button type="button" class="btn-menu" id="btnMenu" aria-expanded="false" aria-controls="gnb">
+      <span class="sr-only">메뉴 열기</span><i></i><i></i><i></i>
+    </button>
+  </div>
+</header>

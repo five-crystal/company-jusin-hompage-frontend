@@ -1,0 +1,21 @@
+# ============================================================
+#  개발 환경 (dev) : H2 데이터베이스
+#  - 설치가 필요 없고, 데이터는 프로젝트의 ./data 폴더에 파일로 저장돼요.
+#  - MODE=MySQL : MySQL 문법으로 동작하게 해서 운영 DB 와 SQL 을 같이 쓸 수 있어요.
+#  - 브라우저에서 http://localhost:8080/h2-console 로 DB 내용을 직접 볼 수 있어요.
+#      JDBC URL: jdbc:h2:file:./data/jusin  /  User: sa  /  Password: (비움)
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/jusin;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    # MyBatis 가 실행하는 SQL 을 콘솔에 출력 (공부할 때 유용해요)
+    com.jusin.homepage.mapper: debug

@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  <head> 안에 들어가는 공통 내용.
+  include 하기 전에 c:set 으로 pageTitle(페이지 제목), pageCss(페이지 전용 CSS 이름)를 정해 둘 수 있어요.
+--%>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:if test="${not empty pageTitle}"><c:out value="${pageTitle}"/> | </c:if><c:out value="${company.nameKo}"/></title>
+<meta name="description" content="<c:out value='${company.description}'/>">
+<meta property="og:title" content="<c:out value='${company.nameKo}'/>">
+<meta property="og:description" content="<c:out value='${company.description}'/>">
+<meta property="og:image" content="${ctx}${img['main-hero-pc'].url}">
+<link rel="icon" href="${ctx}/images/brand/favicon.png">
+<link rel="stylesheet" href="${ctx}/css/common.css">
+<c:if test="${not empty pageCss}"><link rel="stylesheet" href="${ctx}/css/${pageCss}.css"></c:if>

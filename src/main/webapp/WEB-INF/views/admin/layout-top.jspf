@@ -1,0 +1,55 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  ============================================================
+   관리자 공통 레이아웃 (위쪽 절반): <html> ~ 왼쪽 메뉴 ~ 본문 시작
+   include 전에 c:set 으로 adminTitle(화면 제목)을 정해 두세요.
+   Controller 가 넣은 adminMenu 로 현재 메뉴를 표시하고,
+   AdminModelAdvice 가 넣은 unreadCount 로 문의 배지를 보여 줘요.
+  ============================================================
+--%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <%-- CSRF 토큰: React(fetch)나 JS 가 POST/PUT 요청을 보낼 때 이 값을 헤더에 실어 보내요 --%>
+  <meta name="_csrf" content="${_csrf.token}">
+  <meta name="_csrf_header" content="${_csrf.headerName}">
+  <title><c:out value="${adminTitle}"/> | 주신기업사 관리자</title>
+  <link rel="stylesheet" href="${ctx}/css/admin.css">
+  <c:if test="${not empty adminExtraCss}"><link rel="stylesheet" href="${ctx}${adminExtraCss}"></c:if>
+</head>
+<body class="admin">
+<div class="admin-wrap">
+  <aside class="admin-side" id="adminSide">
+    <a class="admin-logo" href="${ctx}/admin">
+      <img src="${ctx}/images/brand/logo-white.png" alt="주신기업사"><span>ADMIN</span>
+    </a>
+    <nav aria-label="관리자 메뉴">
+      <a href="${ctx}/admin"           class="${adminMenu == 'dashboard' ? 'on' : ''}">대시보드</a>
+      <a href="${ctx}/admin/images"    class="${adminMenu == 'images'    ? 'on' : ''}">사진 관리</a>
+      <a href="${ctx}/admin/notices"   class="${adminMenu == 'notices'   ? 'on' : ''}">공지사항</a>
+      <a href="${ctx}/admin/inquiries" class="${adminMenu == 'inquiries' ? 'on' : ''}">고객문의
+        <c:if test="${unreadCount > 0}"><b class="count">${unreadCount}</b></c:if></a>
+    </nav>
+    <div class="admin-side-bottom">
+      <a href="${ctx}/" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+      <%-- 로그아웃은 POST 로 보내야 해요 (CSRF 보호). sec:authentication 으로 로그인 아이디를 보여 줘요 --%>
+      <form action="${ctx}/admin/logout" method="post">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+        <span class="who"><sec:authentication property="name"/> 님</span>
+        <button type="submit">로그아웃</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-top">
+      <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-controls="adminSide" aria-expanded="false">메뉴</button>
+      <h1><c:out value="${adminTitle}"/></h1>
+    </header>
+    <main class="admin-content">
+      <c:if test="${not empty successMessage}">
+        <p class="alert alert-success" role="status"><c:out value="${successMessage}"/></p>
+      </c:if>

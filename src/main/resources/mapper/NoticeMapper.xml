@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jusin.homepage.mapper.NoticeMapper">
+
+    <sql id="columns">
+        id, title, content, pinned, view_count, created_at, updated_at
+    </sql>
+
+    <!-- 검색 조건: findPage 와 count 가 똑같은 조건을 쓰도록 한곳에 모아 둬요 -->
+    <sql id="searchCondition">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                title LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </sql>
+
+    <!-- 상단 고정 글이 먼저, 그다음 최신순 -->
+    <select id="findPage" resultType="Notice">
+        SELECT <include refid="columns"/>
+          FROM notice
+        <include refid="searchCondition"/>
+         ORDER BY pinned DESC, created_at DESC, id DESC
+         LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+          FROM notice
+        <include refid="searchCondition"/>
+    </select>
+
+    <select id="findLatest" resultType="Notice">
+        SELECT <include refid="columns"/>
+          FROM notice
+         ORDER BY created_at DESC, id DESC
+         LIMIT #{limit}
+    </select>
+
+    <select id="findById" resultType="Notice">
+        SELECT <include refid="columns"/>
+          FROM notice
+         WHERE id = #{id}
+    </select>
+
+    <update id="increaseViewCount">
+        UPDATE notice SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <!-- useGeneratedKeys + keyProperty : DB 가 만든 AUTO_INCREMENT 번호를 notice.id 에 넣어 줘요 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO notice (title, content, pinned, view_count, created_at)
+        VALUES (#{title}, #{content}, #{pinned}, 0, CURRENT_TIMESTAMP)
+    </insert>
+
+    <update id="update">
+        UPDATE notice
+           SET title      = #{title},
+               content    = #{content},
+               pinned     = #{pinned},
+               updated_at = CURRENT_TIMESTAMP
+         WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM notice WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jusin.homepage.mapper.InquiryMapper">
+
+    <!--
+        resultMap 예시:
+        DB 컬럼 is_read 는 자동 변환하면 "isRead" 가 되는데, 자바 필드 이름은 "read" 예요.
+        이렇게 이름이 다를 때는 resultMap 으로 "어느 컬럼 → 어느 필드" 인지 직접 알려 줘요.
+        (나머지 컬럼은 autoMapping 으로 자동 연결)
+    -->
+    <resultMap id="inquiryMap" type="Inquiry" autoMapping="true">
+        <id property="id" column="id"/>
+        <result property="read" column="is_read"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO inquiry (name, company, email, phone, message, is_read, created_at)
+        VALUES (#{name}, #{company}, #{email}, #{phone}, #{message}, FALSE, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="findAll" resultMap="inquiryMap">
+        SELECT id, name, company, email, phone, message, is_read, created_at
+          FROM inquiry
+         ORDER BY created_at DESC, id DESC
+    </select>
+
+    <select id="findById" resultMap="inquiryMap">
+        SELECT id, name, company, email, phone, message, is_read, created_at
+          FROM inquiry
+         WHERE id = #{id}
+    </select>
+
+    <update id="markAsRead">
+        UPDATE inquiry SET is_read = TRUE WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM inquiry WHERE id = #{id}
+    </delete>
+
+    <select id="countUnread" resultType="int">
+        SELECT COUNT(*) FROM inquiry WHERE is_read = FALSE
+    </select>
+</mapper>

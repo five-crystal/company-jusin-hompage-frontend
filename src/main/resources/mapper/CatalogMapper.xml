@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jusin.homepage.mapper.CatalogMapper">
+
+    <select id="findAllProducts" resultType="Product">
+        SELECT id, name, category, tag, summary, description, features, image_slot_key, sort_order
+          FROM product
+         ORDER BY sort_order, id
+    </select>
+
+    <select id="findProductById" resultType="Product">
+        SELECT id, name, category, tag, summary, description, features, image_slot_key, sort_order
+          FROM product
+         WHERE id = #{id}
+    </select>
+
+    <!--
+        동적 SQL 예시: <where> 는 안쪽 조건이 하나라도 있을 때만 WHERE 를 붙여 줘요.
+        type 값이 없으면 → SELECT ... FROM facility ORDER BY ...
+        type 값이 있으면 → SELECT ... FROM facility WHERE type = ? ORDER BY ...
+    -->
+    <select id="findFacilities" resultType="Facility">
+        SELECT id, type, name, model, description, image_slot_key, sort_order
+          FROM facility
+        <where>
+            <if test="type != null and type != ''">
+                type = #{type}
+            </if>
+        </where>
+         ORDER BY sort_order, id
+    </select>
+
+    <select id="findAllCertifications" resultType="Certification">
+        SELECT id, name, issuer, issued_year, icon, sort_order
+          FROM certification
+         ORDER BY sort_order, id
+    </select>
+
+    <select id="findAllHistory" resultType="HistoryItem">
+        SELECT id, period, title, description, sort_order
+          FROM history
+         ORDER BY sort_order, id
+    </select>
+</mapper>

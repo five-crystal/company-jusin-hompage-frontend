@@ -1,7 +1,7 @@
 {
-  "name": "jusin-homepage-frontend",
+  "name": "jusin-admin-images",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,5 +14,6 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.0.7"
-  }
+  },
+  "description": "주신기업사 관리자 - 사진 관리 화면 (React). 빌드 결과는 src/main/resources/static/admin-app 으로 나가요."
 }

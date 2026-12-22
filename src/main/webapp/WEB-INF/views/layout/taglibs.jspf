@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  ============================================================
+   모든 JSP 가 맨 위에서 include 하는 공통 선언
+   - 태그 라이브러리(접두어)를 한곳에서 등록해요.
+   - ctx : 앱이 /jusin 같은 하위 경로에 배포돼도 링크가 깨지지 않도록 쓰는 앞부분 경로
+  ============================================================
+--%>
+<%@ taglib prefix="c"    uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn"   uri="jakarta.tags.functions" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="sec"  uri="http://www.springframework.org/security/tags" %>
+<%@ taglib prefix="ui"   tagdir="/WEB-INF/tags" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>

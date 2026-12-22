@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+    namespace = 연결할 Mapper 인터페이스의 전체 이름
+    각 SQL 태그의 id = 인터페이스의 메서드 이름
+    resultType="ImageSlot" : 결과 한 줄을 ImageSlot 객체로 만들어요.
+      (application.yml 의 type-aliases-package 덕분에 패키지 이름을 생략할 수 있어요)
+      (map-underscore-to-camel-case 덕분에 slot_key 컬럼이 slotKey 필드에 자동으로 들어가요)
+-->
+<mapper namespace="com.jusin.homepage.mapper.ImageSlotMapper">
+
+    <!-- 여러 SQL 에서 같이 쓰는 컬럼 목록은 <sql> 로 묶어 두고 <include> 로 재사용해요 -->
+    <sql id="columns">
+        slot_key, page_code, label, description, recommended_size,
+        default_path, upload_path, alt_text, sort_order, updated_at
+    </sql>
+
+    <select id="findAll" resultType="ImageSlot">
+        SELECT <include refid="columns"/>
+          FROM image_slot
+         ORDER BY sort_order, slot_key
+    </select>
+
+    <!-- #{slotKey} : 값을 안전하게 바인딩해요 (SQL 인젝션 방지). ${} 는 문자열을 그대로 끼워 넣으니 피해요. -->
+    <select id="findByKey" resultType="ImageSlot">
+        SELECT <include refid="columns"/>
+          FROM image_slot
+         WHERE slot_key = #{slotKey}
+    </select>
+
+    <update id="updateUploadPath">
+        UPDATE image_slot
+           SET upload_path = #{uploadPath},
+               updated_at   = CURRENT_TIMESTAMP
+         WHERE slot_key = #{slotKey}
+    </update>
+
+    <update id="updateAltText">
+        UPDATE image_slot
+           SET alt_text   = #{altText},
+               updated_at = CURRENT_TIMESTAMP
+         WHERE slot_key = #{slotKey}
+    </update>
+</mapper>

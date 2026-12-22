@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  하위 페이지 맨 위 배너 + 위치 표시(breadcrumb)
+  include 하기 전에 c:set 으로 정해 둘 값:
+    subSlot  : 배너 사진 슬롯 이름 (예: sub-company)
+    subTitle : 큰 제목 (예: 회사소개)
+    subEn    : 영문 작은 제목 (예: COMPANY)
+    subDesc  : 설명 한 줄
+--%>
+<section class="sub-visual" style="background-image:url('${ctx}${img[subSlot].url}')">
+  <div class="sub-visual-inner">
+    <p class="sub-en"><c:out value="${subEn}"/></p>
+    <h2 class="sub-title"><c:out value="${subTitle}"/></h2>
+    <p class="sub-desc"><c:out value="${subDesc}"/></p>
+  </div>
+  <span class="sr-only"><c:out value="${img[subSlot].altText}"/></span>
+</section>
+<div class="location">
+  <div class="inner">
+    <a href="${ctx}/">HOME</a><span aria-hidden="true">›</span><strong><c:out value="${subTitle}"/></strong>
+  </div>
+</div>

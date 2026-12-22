@@ -1,65 +1,62 @@
-/*
- * 공통 JavaScript (React 없이 동작하는 부분)
- * - 스크롤하면 헤더에 그림자 넣기
- * - 모바일 메뉴 열고 닫기
- * - 지금 보고 있는 섹션의 메뉴 강조
- * - 푸터 연도
- */
+/* ==========================================================================
+   common.js — 모든 사용자 화면에서 쓰는 작은 기능들 (라이브러리 없이 순수 JavaScript)
+   1. 스크롤하면 헤더 배경을 흰색으로
+   2. 모바일 햄버거 메뉴 열기/닫기
+   3. 화면에 들어온 섹션을 살짝 떠오르게 (.reveal)
+   4. 푸터 연도 자동 표시
+   ========================================================================== */
 (function () {
   'use strict';
 
-  var header = document.getElementById('siteHeader');
-  var toggle = document.getElementById('menuToggle');
-  var nav = document.getElementById('siteNav');
+  var header = document.getElementById('header');
+  var btnMenu = document.getElementById('btnMenu');
 
+  /* 1. 헤더: 30px 이상 내려가면 .is-scrolled 를 붙여요 ---------------------- */
   function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 10);
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 30);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  function closeMenu() {
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('menu-open');
+  /* 2. 모바일 메뉴 ------------------------------------------------------------ */
+  function setMenu(open) {
+    header.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);   // 메뉴가 열려 있을 때 뒤 화면 스크롤 막기
+    btnMenu.setAttribute('aria-expanded', String(open));
+    btnMenu.querySelector('.sr-only').textContent = open ? '메뉴 닫기' : '메뉴 열기';
   }
-
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
-  });
-
-  nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') closeMenu();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeMenu();
-  });
-
-  // React가 섹션을 그린 뒤에 관찰을 시작해요.
-  function watchSections() {
-    var links = nav.querySelectorAll('a[href^="#"]');
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('is-active'); });
-        var link = map[entry.target.id];
-        if (link) link.classList.add('is-active');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-
-    Object.keys(map).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) observer.observe(section);
+  if (btnMenu) {
+    btnMenu.addEventListener('click', function () {
+      setMenu(!header.classList.contains('is-open'));
+    });
+    // ESC 키로 닫기
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) setMenu(false);
+    });
+    // 화면이 넓어지면(PC 크기) 메뉴 상태 초기화
+    window.matchMedia('(min-width: 769px)').addEventListener('change', function (e) {
+      if (e.matches) setMenu(false);
     });
   }
-  document.addEventListener('jusin:rendered', watchSections, { once: true });
 
+  /* 3. 스크롤 등장 효과: IntersectionObserver 가 "화면에 보이기 시작함"을 알려 줘요 */
+  var targets = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);   // 한 번 보였으면 더 볼 필요 없어요
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* 4. 푸터 연도 ------------------------------------------------------------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
