@@ -1,0 +1,26 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+
+# 회사 정보: "(입력 필요)" 표시된 값은 실제 정보로 바꿔 주세요.
+company:
+  name-ko: 주신기업사
+  name-en: Jusin Company
+  brand: junob
+  slogan: 1970년대부터 이어온 가스레인지 노브 전문 기업
+  description: 주신기업사는 가스레인지 노브와 가전용 노브를 설계·생산하며, 엄격한 품질 검사로 신뢰받는 부품을 만듭니다.
+  ceo: "(입력 필요)"
+  address: "인천광역시 (상세 주소 입력 필요)"
+  phone: "(입력 필요)"
+  fax: "(입력 필요)"
+  email: "(입력 필요)"
+  business-number: "(입력 필요)"

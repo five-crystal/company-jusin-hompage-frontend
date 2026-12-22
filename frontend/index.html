@@ -1,0 +1,24 @@
+<!-- 개발용(npm run dev) 페이지. 실제 서비스 화면은 Spring Boot의 index.jsp 예요. -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주신기업사 (개발 모드)</title>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="#top"><span class="logo-mark"></span><span class="logo-text"><strong>주신기업사</strong><small>Jusin Company</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">회사소개</a><a href="#history">연혁</a><a href="#products">제품</a>
+        <a href="#facilities">설비</a><a href="#quality">품질·인증</a><a href="#contact" class="nav-cta">문의하기</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top"><div id="root"></div></main>
+  <script src="/js/common.js"></script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
