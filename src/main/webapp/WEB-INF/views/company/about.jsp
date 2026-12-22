@@ -64,7 +64,7 @@
             </c:forEach>
           </td></tr>
           <tr><th scope="row">주소</th><td><c:out value="${company.address}"/></td></tr>
-          <tr><th scope="row">연락처</th><td>TEL <c:out value="${company.phone}"/> / FAX <c:out value="${company.fax}"/></td></tr>
+          <tr><th scope="row">연락처</th><td>TEL <c:out value="${company.phone}"/><c:if test="${not empty company.fax}"> / FAX <c:out value="${company.fax}"/></c:if></td></tr>
         </tbody>
       </table>
     </div>
@@ -134,9 +134,9 @@
         </div>
         <ul class="contact-rows">
           <li><ui:icon name="pin"/><div><strong>주소</strong><span><c:out value="${company.address}"/></span></div></li>
-          <li><ui:icon name="phone"/><div><strong>전화</strong><span><c:out value="${company.phone}"/></span></div></li>
-          <li><ui:icon name="fax"/><div><strong>팩스</strong><span><c:out value="${company.fax}"/></span></div></li>
-          <li><ui:icon name="mail"/><div><strong>이메일</strong><span><c:out value="${company.email}"/></span></div></li>
+          <li><ui:icon name="phone"/><div><strong>전화</strong><a href="tel:${fn:replace(company.phone, '-', '')}"><c:out value="${company.phone}"/></a></div></li>
+          <c:if test="${not empty company.fax}"><li><ui:icon name="fax"/><div><strong>팩스</strong><span><c:out value="${company.fax}"/></span></div></li></c:if>
+          <li><ui:icon name="mail"/><div><strong>이메일</strong><a href="mailto:${fn:escapeXml(company.email)}"><c:out value="${company.email}"/></a></div></li>
         </ul>
       </div>
     </div>

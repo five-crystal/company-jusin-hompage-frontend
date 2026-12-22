@@ -33,9 +33,9 @@
         <div class="sec-head"><h2 class="sec-title">CONTACT</h2></div>
         <p class="lead">필요한 노브의 형태, 수량, 일정을<br>알려 주세요.</p>
         <ul class="contact-rows">
-          <li><ui:icon name="phone"/><div><strong>전화</strong><span><c:out value="${company.phone}"/></span></div></li>
-          <li><ui:icon name="fax"/><div><strong>팩스</strong><span><c:out value="${company.fax}"/></span></div></li>
-          <li><ui:icon name="mail"/><div><strong>이메일</strong><span><c:out value="${company.email}"/></span></div></li>
+          <li><ui:icon name="phone"/><div><strong>전화</strong><a href="tel:${fn:replace(company.phone, '-', '')}"><c:out value="${company.phone}"/></a></div></li>
+          <c:if test="${not empty company.fax}"><li><ui:icon name="fax"/><div><strong>팩스</strong><span><c:out value="${company.fax}"/></span></div></li></c:if>
+          <li><ui:icon name="mail"/><div><strong>이메일</strong><a href="mailto:${fn:escapeXml(company.email)}"><c:out value="${company.email}"/></a></div></li>
           <li><ui:icon name="pin"/><div><strong>주소</strong><span><c:out value="${company.address}"/></span></div></li>
         </ul>
       </aside>

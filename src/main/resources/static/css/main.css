@@ -20,9 +20,9 @@
   height: 100%; max-width: 1440px; padding: var(--header-h) 40px 0;
 }
 .hero-text { max-width: 620px; }
-.hero-en { font-size: 15px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--cyan-500); }
-.hero-title { margin: 18px 0 24px; font-size: 54px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
-.hero-desc { font-size: 18px; line-height: 1.8; opacity: .88; }
+.hero-en { font-size: 13px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--cyan-500); }
+.hero-title { margin: 16px 0 22px; font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.hero-desc { font-size: 16px; line-height: 1.8; opacity: .88; }
 .hero-bar { width: 220px; height: 3px; margin-top: 44px; background: rgba(255, 255, 255, .25); }
 .hero-bar span { display: block; width: 70px; height: 100%; background: var(--cyan-500); }
 
@@ -31,19 +31,19 @@
   flex: none; width: 380px; align-self: flex-end; margin-bottom: 0;
   background: var(--navy-800); padding: 44px 40px 36px;
 }
-.business-box h3 { font-size: 26px; font-weight: 800; margin-bottom: 24px; }
+.business-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 24px; }
 .business-box li + li { border-top: 1px solid rgba(255, 255, 255, .15); }
 .business-box a { display: block; padding: 18px 0; }
-.business-box strong { display: block; font-size: 17px; margin-bottom: 4px; transition: color .2s; }
-.business-box span { display: block; font-size: 14px; line-height: 1.6; opacity: .7; }
+.business-box strong { display: block; font-size: 15px; margin-bottom: 4px; transition: color .2s; }
+.business-box span { display: block; font-size: 13px; line-height: 1.6; opacity: .7; }
 .business-box a:hover strong { color: var(--cyan-500); }
 
 /* 강점 (원형 아이콘 4개) ---------------------------------------------------- */
 .strength .sec-head { justify-content: center; }
 .strength .sec-title::after { left: 50%; margin-left: -18px; }
 .strength-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
-.strength-list h3 { margin: 26px 0 10px; font-size: 20px; color: var(--navy-800); }
-.strength-list p { font-size: 15px; color: var(--gray-700); min-height: 52px; }
+.strength-list h3 { margin: 24px 0 8px; font-size: 18px; color: var(--navy-800); }
+.strength-list p { font-size: 14px; color: var(--gray-700); min-height: 52px; }
 .strength-list li:hover .circle-icon { background: var(--cyan-500); transform: translateY(-6px); }
 .btn-more {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px 20px;
@@ -62,13 +62,13 @@
   position: absolute; inset: auto 0 0; padding: 70px 34px 30px;
   background: linear-gradient(180deg, transparent, rgba(8, 20, 40, .9));
 }
-.history-main-text h3 { font-size: 22px; margin-bottom: 8px; }
+.history-main-text h3 { font-size: 19px; margin-bottom: 8px; }
 .history-main-text p { font-size: 14px; opacity: .85; }
 
 .history-card { display: flex; flex-direction: column; background: #fff; color: var(--text); }
 .history-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .history-card-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
-.history-card h3 { font-size: 18px; color: var(--navy-800); }
+.history-card h3 { font-size: 16px; color: var(--navy-800); }
 .history-card .date { margin: 2px 0 10px; font-size: 13px; font-weight: 600; color: var(--cyan-500); }
 .history-card p { font-size: 14px; color: var(--gray-700); }
 .link-more { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 700; color: var(--navy-800); }
@@ -87,10 +87,10 @@
   flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 84px; height: 84px; background: var(--navy-800); color: #fff; line-height: 1.2;
 }
-.date-box strong { font-size: 30px; font-weight: 800; }
+.date-box strong { font-size: 26px; font-weight: 800; }
 .date-box small { font-size: 11px; letter-spacing: .06em; opacity: .75; }
 .news-text { min-width: 0; }
-.news-text strong { display: block; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news-text strong { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news-text span { display: block; margin-top: 4px; font-size: 14px; color: var(--gray-500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news-list .empty { padding: 40px; text-align: center; color: var(--gray-500); border: 1px dashed var(--gray-300); }
 
@@ -101,13 +101,13 @@
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px;
   background: linear-gradient(180deg, rgba(11, 26, 48, .1), rgba(11, 26, 48, .85));
 }
-.news-banner-text strong { font-size: 24px; margin-bottom: 8px; }
+.news-banner-text strong { font-size: 20px; margin-bottom: 8px; }
 .news-banner-text span { font-size: 14px; opacity: .85; }
 
 /* 인증 (남색 배경 + 흰 원) --------------------------------------------------- */
 .cert { background: var(--navy-800); color: #fff; }
 .cert-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; text-align: center; }
-.cert-list strong { display: block; margin: 20px 0 4px; font-size: 16px; }
+.cert-list strong { display: block; margin: 18px 0 4px; font-size: 15px; }
 .cert-list span:not(.circle-icon) { font-size: 13px; opacity: .65; }
 .cert-list li:hover .circle-icon { background: var(--cyan-500); color: #fff; }
 
@@ -121,13 +121,13 @@
   position: absolute; inset: auto 0 0; padding: 60px 22px 22px;
   background: linear-gradient(180deg, transparent, rgba(8, 20, 40, .9));
 }
-.family-text strong { display: block; font-size: 18px; }
+.family-text strong { display: block; font-size: 16px; }
 .family-text span { display: block; font-size: 13px; opacity: .8; }
 
 /* 반응형 -------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .hero-inner { padding: var(--header-h) 24px 0; gap: 30px; }
-  .hero-title { font-size: 42px; }
+  .hero-title { font-size: 36px; }
   .business-box { width: 320px; padding: 32px 28px 24px; }
   .history-grid { grid-template-columns: 1fr 1fr; }
   .history-main { grid-column: 1 / -1; min-height: 380px; }
@@ -144,17 +144,17 @@
   .hero-inner { display: block; height: auto; padding: 0; }
   /* 글자는 사진 아래쪽에 겹쳐 올려요 (음수 margin 으로 위로 끌어올림) */
   .hero-text { position: relative; z-index: 2; margin-top: -230px; padding: 0 20px 30px; }
-  .hero-en { font-size: 12px; }
-  .hero-title { font-size: 28px; margin: 10px 0 12px; }
-  .hero-desc { font-size: 14px; }
+  .hero-en { font-size: 11px; }
+  .hero-title { font-size: 24px; margin: 10px 0 12px; }
+  .hero-desc { font-size: 13px; }
   .hero-bar { margin-top: 22px; width: 140px; }
   .business-box { width: auto; margin-top: 0; padding: 28px 20px 14px; }
-  .business-box h3 { font-size: 20px; margin-bottom: 8px; }
+  .business-box h3 { font-size: 18px; margin-bottom: 8px; }
   .business-box a { padding: 14px 0; }
-  .business-box strong { font-size: 16px; }
+  .business-box strong { font-size: 15px; }
 
   .strength-list { grid-template-columns: repeat(2, 1fr); gap: 34px 14px; }
-  .strength-list h3 { margin: 16px 0 6px; font-size: 17px; }
+  .strength-list h3 { margin: 14px 0 6px; font-size: 16px; }
   .strength-list p { font-size: 13px; min-height: 0; }
   .btn-more { margin-top: 12px; }
 
@@ -173,11 +173,11 @@
   .date-box { width: 64px; height: 64px; }
   .date-box strong { font-size: 22px; }
   .date-box small { font-size: 9px; }
-  .news-text strong { font-size: 15px; }
+  .news-text strong { font-size: 14px; }
   .news-text span { font-size: 13px; }
   .news-banner { min-height: 220px; }
   .news-banner-text { padding: 22px; }
-  .news-banner-text strong { font-size: 20px; }
+  .news-banner-text strong { font-size: 18px; }
 
   .cert-list { grid-template-columns: repeat(2, 1fr); gap: 30px 10px; }
   .cert-list li:last-child { grid-column: 1 / -1; }
@@ -187,6 +187,6 @@
   .family-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .family-list .chip { left: 10px; top: 10px; font-size: 11px; padding: 2px 9px; }
   .family-text { padding: 40px 12px 12px; }
-  .family-text strong { font-size: 15px; }
+  .family-text strong { font-size: 14px; }
   .family-text span { display: none; }
 }

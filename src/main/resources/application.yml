@@ -65,9 +65,10 @@ company:
   name-en: Jusin Company
   slogan: 정밀함으로 완성하는 노브, 주신기업사
   description: 1970년대부터 가스레인지 노브와 가전용 노브를 생산해 온 노브 전문 기업입니다.
-  ceo: "(입력 필요)"
-  address: "인천광역시 (상세 주소 입력 필요)"
-  phone: "(입력 필요)"
-  fax: "(입력 필요)"
-  email: "(입력 필요)"
-  business-number: "(입력 필요)"
+  ceo: 오광무
+  address: 인천광역시 미추홀구 경인로 268번길 22
+  phone: 032-862-5766
+  # 팩스 번호가 생기면 적어 주세요. 비워 두면 화면에서 팩스 줄이 자동으로 숨겨져요.
+  fax: ""
+  email: jusin5882@hanmail.com
+  business-number: 131-11-61291
