@@ -9,7 +9,7 @@
 <c:set var="subSlot" value="sub-company"/>
 <c:set var="subTitle" value="회사소개"/>
 <c:set var="subEn" value="COMPANY"/>
-<c:set var="subDesc" value="1970년대부터 노브 한 길을 걸어온 주신기업사를 소개합니다."/>
+<c:set var="subDesc" value="1970년대부터 플라스틱 부품을 만들어 온 주신기업사를 소개합니다."/>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -33,10 +33,12 @@
     <div class="inner split">
       <div class="split-text">
         <div class="sec-head"><h2 class="sec-title">GREETING</h2></div>
-        <p class="lead">작은 노브 하나에도<br><strong>정밀함과 신뢰</strong>를 담습니다.</p>
+        <p class="lead">작은 부품 하나에도<br><strong>정밀함과 신뢰</strong>를 담습니다.</p>
         <p>노브는 사용자가 주방 가전을 쓸 때 가장 먼저, 가장 자주 손이 닿는 부품입니다.
-           <c:out value="${company.nameKo}"/>는 1970년대 유리아수지 노브 생산을 시작으로
-           시대에 맞는 디자인과 소재의 노브를 만들어 왔습니다.</p>
+           <c:out value="${company.nameKo}"/>는 1970년대 유리아수지 노브 사출을 시작으로
+           시대에 맞는 디자인과 소재의 노브를 만들어 왔고, 가전과 자동차 부품까지 생산 경험을 넓혀 왔습니다.</p>
+        <p>유리아·멜라민 같은 열경화성 수지는 직접 사출하고, 열가소성 수지 부품은 협력사에서 성형한 뒤
+           저희가 조립과 검사를 맡아 완성품으로 납품합니다.</p>
         <p>연구개발전담부서와 품질경영시스템을 바탕으로, 고객사가 믿고 맡길 수 있는 부품을
            꾸준히 공급하겠습니다.</p>
         <p class="sign"><c:out value="${company.nameKo}"/> 대표 <strong><c:out value="${company.ceo}"/></strong></p>
@@ -57,7 +59,8 @@
           <tr><th scope="row">회사명</th><td><c:out value="${company.nameKo}"/> (<c:out value="${company.nameHanja}"/> · <c:out value="${company.nameEn}"/>)</td></tr>
           <tr><th scope="row">대표자</th><td><c:out value="${company.ceo}"/></td></tr>
           <tr><th scope="row">설립</th><td>1970년대</td></tr>
-          <tr><th scope="row">주요 제품</th><td>가스레인지 노브, 가전용 노브, OEM 주문 생산</td></tr>
+          <tr><th scope="row">주요 제품</th><td>가스레인지 노브, 가전용 플라스틱 부품, OEM 양산 (자동차 부품 생산 경험)</td></tr>
+          <tr><th scope="row">생산 방식</th><td>유리아·멜라민(열경화성) 수지 직접 사출 / 열가소성 수지 부품 협력사 성형 후 자체 조립·검사</td></tr>
           <tr><th scope="row">인증</th><td>
             <c:forEach var="c" items="${certifications}" varStatus="st">
               <c:out value="${c.name}"/><c:if test="${!st.last}">, </c:if>

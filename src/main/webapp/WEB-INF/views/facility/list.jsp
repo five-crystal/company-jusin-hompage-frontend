@@ -9,7 +9,7 @@
 <c:set var="subSlot" value="sub-facility"/>
 <c:set var="subTitle" value="설비·품질"/>
 <c:set var="subEn" value="FACILITY & QUALITY"/>
-<c:set var="subDesc" value="생산부터 검사까지 한곳에서 책임집니다."/>
+<c:set var="subDesc" value="사출부터 조립·검사까지 한곳에서 책임집니다."/>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -20,6 +20,39 @@
 
 <main id="content">
   <%@ include file="/WEB-INF/views/layout/subVisual.jspf" %>
+
+  <%-- 생산 공정: 실제 사출 설비 사진이 없어서 글과 아이콘으로만 설명해요 (AI 사진을 실제 설비처럼 쓰지 않기) --%>
+  <section class="section bg-gray reveal">
+    <div class="inner">
+      <div class="sec-head"><h2 class="sec-title">PROCESS</h2></div>
+      <ol class="process-steps">
+        <li>
+          <span class="step-no">01</span>
+          <span class="circle-icon small"><ui:icon name="production" size="26"/></span>
+          <h3>사출 성형</h3>
+          <p>유리아·멜라민(열경화성) 수지 부품은 자체 사출하고, 열가소성 수지 부품은 협력사에서 성형합니다.</p>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <span class="circle-icon small"><ui:icon name="rnd" size="26"/></span>
+          <h3>조립 · 가공</h3>
+          <p>열융착기로 캡과 링을 결합하는 등, 모든 부품의 조립은 주신기업사에서 직접 합니다.</p>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <span class="circle-icon small"><ui:icon name="inspection" size="26"/></span>
+          <h3>품질 검사</h3>
+          <p>투영기로 치수와 형상을, 실체 현미경으로 표면과 인쇄 상태를 확인합니다.</p>
+        </li>
+        <li>
+          <span class="step-no">04</span>
+          <span class="circle-icon small"><ui:icon name="shipping" size="26"/></span>
+          <h3>포장 · 출하</h3>
+          <p>전용 트레이에 하나씩 담아 외관 손상 없이 양산 납품합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <section class="section reveal">
     <div class="inner">

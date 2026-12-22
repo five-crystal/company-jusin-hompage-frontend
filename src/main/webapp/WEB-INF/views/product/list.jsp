@@ -9,7 +9,7 @@
 <c:set var="subSlot" value="sub-product"/>
 <c:set var="subTitle" value="제품소개"/>
 <c:set var="subEn" value="PRODUCTS"/>
-<c:set var="subDesc" value="주방 가전 디자인에 맞춘 다양한 노브를 생산합니다."/>
+<c:set var="subDesc" value="대표 제품인 노브부터 고객사 사양에 맞춘 부품까지 생산합니다."/>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,7 +24,7 @@
   <section class="section reveal">
     <div class="inner">
       <div class="sec-head"><h2 class="sec-title">PRODUCT LINE-UP</h2></div>
-      <p class="sec-desc dark">제품을 누르면 자세한 정보를 볼 수 있어요. 형태·색상·마감은 고객사 사양에 맞춰 주문 생산할 수 있습니다.</p>
+      <p class="sec-desc dark">제품을 누르면 자세한 정보를 볼 수 있어요. 형태·색상·마감은 고객사 사양에 맞춰 양산할 수 있습니다.</p>
 
       <ul class="product-grid">
         <c:forEach var="p" items="${products}">

@@ -203,3 +203,21 @@
   .privacy { padding: 18px; }
   .btn-lg { width: 100%; }
 }
+
+/* 문의 화면: 양산 주문 안내 상자 */
+.contact-note { margin: -6px 0 24px; padding: 16px 18px; border-left: 3px solid var(--cyan-500); background: var(--gray-50); font-size: 14px; color: var(--gray-700); }
+.contact-note strong { display: block; margin-bottom: 4px; color: var(--navy-800); }
+
+/* 설비 화면: 생산 공정 4단계 */
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: none; }
+.process-steps li { position: relative; padding: 28px 24px; background: #fff; border: 1px solid var(--gray-100); }
+.process-steps .step-no { position: absolute; right: 20px; top: 16px; font-size: 26px; font-weight: 800; color: var(--gray-100); }
+.process-steps h3 { margin: 16px 0 6px; font-size: 17px; color: var(--navy-800); }
+.process-steps p { font-size: 14px; color: var(--gray-700); }
+@media (max-width: 1024px) { .process-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .process-steps { grid-template-columns: 1fr; gap: 10px; }
+  .process-steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; padding: 18px; }
+  .process-steps .circle-icon { grid-row: span 2; }
+  .process-steps h3 { margin: 4px 0 2px; font-size: 16px; }
+}

@@ -9,7 +9,7 @@
 <c:set var="subSlot" value="sub-product"/>
 <c:set var="subTitle" value="제품소개"/>
 <c:set var="subEn" value="PRODUCTS"/>
-<c:set var="subDesc" value="주방 가전 디자인에 맞춘 다양한 노브를 생산합니다."/>
+<c:set var="subDesc" value="대표 제품인 노브부터 고객사 사양에 맞춘 부품까지 생산합니다."/>
 <!DOCTYPE html>
 <html lang="ko">
 <head>

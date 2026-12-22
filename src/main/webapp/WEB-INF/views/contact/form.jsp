@@ -31,7 +31,11 @@
     <div class="inner contact-layout">
       <aside class="contact-aside">
         <div class="sec-head"><h2 class="sec-title">CONTACT</h2></div>
-        <p class="lead">필요한 노브의 형태, 수량, 일정을<br>알려 주세요.</p>
+        <p class="lead">필요한 부품의 형태, 예상 수량,<br>일정을 알려 주세요.</p>
+        <%-- 회사 방침: 금형비 때문에 소량 주문은 받지 않아요 → 문의 전에 미리 알려 드려요 --%>
+        <p class="contact-note"><strong>양산 주문 위주로 상담드려요.</strong>
+          신규 금형 제작이 필요한 품목은 금형 비용을 고려해 양산 물량을 기준으로 상담하며,
+          소량 주문은 진행이 어려운 점 양해 부탁드립니다.</p>
         <ul class="contact-rows">
           <li><ui:icon name="phone"/><div><strong>전화</strong><a href="tel:${fn:replace(company.phone, '-', '')}"><c:out value="${company.phone}"/></a></div></li>
           <c:if test="${not empty company.fax}"><li><ui:icon name="fax"/><div><strong>팩스</strong><span><c:out value="${company.fax}"/></span></div></li></c:if>
@@ -73,7 +77,7 @@
           <div class="field">
             <label for="message">문의 내용 <em>*</em></label>
             <form:textarea path="message" id="message" rows="7" maxlength="2000" cssErrorClass="is-error"
-                           placeholder="제품 종류, 예상 수량, 희망 납기 등을 적어 주세요."/>
+                           placeholder="제품 종류, 예상 수량(월·연간), 희망 납기, 도면·샘플 유무 등을 적어 주세요."/>
             <p class="char-count"><span id="messageCount">0</span> / 2000</p>
             <form:errors path="message" cssClass="field-error" element="p"/>
           </div>

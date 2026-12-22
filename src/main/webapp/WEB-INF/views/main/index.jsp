@@ -36,10 +36,10 @@
     <div class="inner hero-inner">
       <div class="hero-text">
         <p class="hero-en">Precision in every detail</p>
-        <h2 class="hero-title">손끝에 닿는 정밀함,<br>노브 하나에 담는 신뢰</h2>
+        <h2 class="hero-title">손끝에 닿는 정밀함,<br>부품 하나에 담는 신뢰</h2>
         <p class="hero-desc">
-          <c:out value="${company.nameKo}"/>는 1970년대부터 가스레인지 노브와 가전용 노브를<br class="pc-only">
-          생산하며 쌓아 온 경험으로 정밀한 부품을 만듭니다.
+          <c:out value="${company.nameKo}"/>는 1970년대부터 유리아·멜라민 수지를 직접 사출해<br class="pc-only">
+          가스레인지 노브와 가전 부품을 만들어 온 플라스틱 부품 기업입니다.
         </p>
         <div class="hero-bar" aria-hidden="true"><span></span></div>
       </div>
@@ -50,20 +50,20 @@
         <ol>
           <li>
             <a href="${ctx}/products">
-              <strong>01. 가스레인지 노브</strong>
-              <span>매트 블랙·로즈골드·실버 등 주방 가전 디자인에 맞춘 노브</span>
+              <strong>01. 열경화성 수지 사출</strong>
+              <span>유리아·멜라민 수지 부품을 직접 사출 성형</span>
             </a>
           </li>
           <li>
             <a href="${ctx}/products">
-              <strong>02. 가전 노브 · OEM</strong>
-              <span>고객사 사양에 맞춘 형태·색상·마감 주문 생산</span>
+              <strong>02. 노브 · 가전 부품</strong>
+              <span>대표 제품인 가스레인지 노브부터 가전용 부품까지</span>
             </a>
           </li>
           <li>
             <a href="${ctx}/facilities">
-              <strong>03. 조립 · 품질검사</strong>
-              <span>열융착 조립과 투영기·현미경 검사로 완성하는 품질</span>
+              <strong>03. 조립 · 검사 · OEM 양산</strong>
+              <span>열가소성 수지 부품까지 조립·검사해 양산 납품</span>
             </a>
           </li>
         </ol>
@@ -87,7 +87,7 @@
         <li>
           <span class="circle-icon"><ui:icon name="production" size="40"/></span>
           <h3>자체 생산</h3>
-          <p>열융착·조립 설비로<br>직접 생산합니다.</p>
+          <p>유리아·멜라민 수지를<br>직접 사출합니다.</p>
           <a class="btn-more" href="${ctx}/facilities?type=PRODUCTION">more <ui:icon name="plus" size="14"/></a>
         </li>
         <li>
@@ -116,9 +116,9 @@
         <a class="history-main" href="${ctx}/company#history">
           <img src="${ctx}${img['main-history'].url}" alt="<c:out value='${img["main-history"].altText}'/>" loading="lazy">
           <div class="history-main-text">
-            <h3>1970년대부터 이어 온 노브 한 길</h3>
+            <h3>1970년대부터 이어 온 사출 기술</h3>
             <p>시대별로 생산한 노브 견본을 지금도 한 벽에 모아 두고 있습니다.
-               유리아수지 노브에서 시작해 메탈 링, 매트 블랙과 로즈골드까지 주방의 변화와 함께해 왔습니다.</p>
+               유리아수지 노브에서 시작해 가전·자동차 부품 생산까지 경험을 넓혀 왔습니다.</p>
           </div>
         </a>
 
@@ -170,8 +170,8 @@
         <a class="news-banner" href="${ctx}/contact">
           <img src="${ctx}${img['main-notice'].url}" alt="<c:out value='${img["main-notice"].altText}'/>" loading="lazy">
           <span class="news-banner-text">
-            <strong>견적 · 제품 문의</strong>
-            <span>필요한 노브의 형태와 수량을 알려 주시면<br>담당자가 빠르게 연락드립니다.</span>
+            <strong>양산 견적 문의</strong>
+            <span>필요한 부품의 형태와 예상 수량을 알려 주시면<br>담당자가 빠르게 연락드립니다.</span>
           </span>
         </a>
       </div>

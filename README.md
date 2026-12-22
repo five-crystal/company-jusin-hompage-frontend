@@ -1,6 +1,6 @@
 # 주신기업사(主信企業) 홈페이지
 
-인천에서 1970년대부터 가스레인지 노브와 가전 노브를 만들어 온 **주신기업사**의 회사 홈페이지입니다.
+인천에서 1970년대부터 유리아·멜라민 수지 사출로 가스레인지 노브와 가전 부품을 만들어 온 **주신기업사**의 회사 홈페이지입니다.
 공부와 포트폴리오를 목적으로 **Spring MVC 구조를 분명하게** 나누고, 코드마다 설명 주석을 달았습니다.
 
 | 구분 | 기술 |
@@ -89,6 +89,7 @@ frontend/           관리자 사진 관리 React 앱 (Vite)
 - 관리자: http://localhost:8080/admin  (개발용 계정 **admin / admin1234**)
 - H2 콘솔: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:file:./data/jusin`, 사용자 `sa`)
 - DB 파일은 `data/`, 올린 사진은 `uploads/` 폴더에 저장돼요. 처음 상태로 돌리려면 두 폴더를 지우면 돼요.
+- `data.sql` 의 제품·공지 같은 처음 데이터는 **표가 비어 있을 때만** 들어가요. `data.sql` 을 고친 뒤에는 `data/` 폴더를 지우고 다시 실행해야 바뀐 내용이 보여요.
 - React 빌드를 건너뛰고 싶으면 `./gradlew bootRun -PskipFrontend`
 
 Windows 에서는 `gradlew.bat bootRun` 으로 실행해요.
